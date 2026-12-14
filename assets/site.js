@@ -25,6 +25,14 @@
     nav.classList.toggle('is-open', open); menu.setAttribute('aria-expanded', String(open));
   });
   navLinks.forEach(link => link.addEventListener('click', closeMenu));
+  document.querySelectorAll('a[href="#top"]').forEach(link => link.addEventListener('click', event => {
+    const pane = document.getElementById('main-content');
+    if (window.matchMedia('(min-width: 821px)').matches && pane) {
+      event.preventDefault();
+      pane.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      closeMenu();
+    }
+  }));
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && nav.classList.contains('is-open')) { closeMenu(); menu.focus(); } });
   window.matchMedia('(min-width: 821px)').addEventListener('change', event => { if (event.matches) closeMenu(); });
   if ('IntersectionObserver' in window) {

@@ -14,3 +14,5 @@ used alongside the 713 Institute entry, not claimed as a separate institute logo
 
 Research figures belong to their respective authors/publishers. Institution
 marks identify affiliations or past employers; they do not imply endorsement.
+
+CSSC logo: http://www.cssc.net.cn/dbsource/68/747.png (official website footer; CSSC symbol shown in the internship entry).
