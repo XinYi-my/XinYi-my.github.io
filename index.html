@@ -102,6 +102,8 @@ strong { font-weight: 600; color: var(--ink); }
 .award-role { font-size: 0.73rem; color: var(--accent); font-weight: 600; white-space: nowrap; font-family: var(--mono); }
 
 /* HONORS */
+.honor-group + .honor-group { margin-top: 20px; }
+.honor-group h3 { margin-bottom: 8px; line-height: 1.5; }
 .honors-list { list-style: none; font-size: 0.87rem; }
 .honors-list li { padding: 3px 0 3px 14px; position: relative; border-bottom: 1px dotted var(--rule); }
 .honors-list li:last-child { border-bottom: none; }
@@ -173,6 +175,10 @@ strong { font-weight: 600; color: var(--ink); }
     <li>
       <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/><path d="M3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/></svg>
       BJUT · CS College &amp; Fan-Gongxiu Honors College
+    </li>
+    <li>
+      <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2L1 6l9 4 9-4-9-4zM4 9v5c3 3 9 3 12 0V9l-6 3-6-3z"/></svg>
+      <span>Zhejiang University · 浙江大学<br>College of Computer Science and Technology<br>Prof. Zhixuan Chu’s Group · 褚志轩老师课题组<br>Prospective Graduate Student · 拟录取研究生（研 0）</span>
     </li>
   </ul>
   <hr class="sidebar-divider">
@@ -415,23 +421,31 @@ strong { font-weight: 600; color: var(--ink); }
   <!-- HONORS -->
   <section>
     <h2>🌟 Honors · 荣誉奖励</h2>
-    <ul class="honors-list">
-      <li><strong>小米特等奖学金 · Xiaomi Special Scholarship</strong> — 10 recipients across all undergraduate and master’s students at BJUT</li>
-      <li><strong>北京工业大学科技之星 · BJUT Science and Technology Star</strong> — 10 recipients across all degree levels; only 2 undergraduates</li>
-      <li><strong>樊恭烋奖学金 · Fan-Gongxiu Scholarship</strong> — only 2 recipients</li>
-      <li>科技竞赛奖 · Science and Technology Competition Award, Fan-Gongxiu Honors College</li>
-      <li>学术卓越奖 · Academic Excellence Award, Fan-Gongxiu Honors College</li>
-      <li>荣誉课程奖 · Honors Course Award, Fan-Gongxiu Honors College</li>
-      <li>北京工业大学三好学生 · Outstanding Student, BJUT</li>
-      <li>优秀学生干部 · Outstanding Student Cadre, BJUT</li>
-      <li>学习优秀奖 · Academic Excellence Award, BJUT</li>
-      <li>创新创业奖 · Innovation &amp; Entrepreneurship Award, BJUT</li>
-      <li>优秀志愿者 · Outstanding Volunteer, BJUT</li>
-      <li>马克思主义者培养工程班学生优秀学员 · Outstanding Fellow, Marxist Training Program</li>
-      <li>万集领导力奖 · Wanji Leadership Award, Fan-Gongxiu Honors College</li>
-      <li>五育突出表现奖 · Five-Education Outstanding Performance, Fan-Gongxiu Honors College</li>
-      <li>学院服务突出贡献奖 · Outstanding Service Contribution, Fan-Gongxiu Honors College</li>
-    </ul>
+    <div class="honor-group">
+      <h3>北京工业大学 · Beijing University of Technology</h3>
+      <ul class="honors-list">
+        <li><strong>小米特等奖学金 · Xiaomi Special Scholarship</strong> — 全校本硕共 10 名 · 10 recipients across undergraduate and master’s students</li>
+        <li><strong>科技之星 · Science and Technology Star</strong> — 全校本硕博共 10 名，本科生仅 2 人 · 10 recipients across all degree levels; only 2 undergraduates</li>
+        <li>三好学生 · Outstanding Student</li>
+        <li>优秀学生干部 · Outstanding Student Cadre</li>
+        <li>学习优秀奖 · Academic Excellence Award</li>
+        <li>创新创业奖 · Innovation &amp; Entrepreneurship Award</li>
+        <li>优秀志愿者 · Outstanding Volunteer</li>
+        <li>马克思主义者培养工程班优秀学员 · Outstanding Fellow, Marxist Training Program</li>
+      </ul>
+    </div>
+    <div class="honor-group">
+      <h3>北京工业大学樊恭烋荣誉学院<br>Fan-Gongxiu Honors College, Beijing University of Technology</h3>
+      <ul class="honors-list">
+        <li><strong>樊恭烋奖学金 · Fan-Gongxiu Scholarship</strong> — 仅 2 人 · only 2 recipients</li>
+        <li>科技竞赛奖 · Science and Technology Competition Award</li>
+        <li>学术卓越奖 · Academic Excellence Award</li>
+        <li>万集领导力奖 · Wanji Leadership Award</li>
+        <li>五育突出表现奖 · Five-Education Outstanding Performance Award</li>
+        <li>学院服务突出贡献奖 · Outstanding Service Contribution Award</li>
+        <li>荣誉课程奖 · Honors Course Award</li>
+      </ul>
+    </div>
   </section>
 
   <!-- INTERNSHIP -->
