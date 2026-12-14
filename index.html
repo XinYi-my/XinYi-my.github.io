@@ -1,491 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xinyi Huang | 黄欣怡</title>
-<meta name="description" content="Xinyi Huang (黄欣怡), Information Security undergraduate at BJUT and prospective graduate student in Prof. Zhixuan Chu’s group at Zhejiang University. Research in multimodal LLM safety, red-teaming, and privacy.">
-<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --ink: #111; --text: #2c2c2c; --muted: #666; --faint: #aaa;
-  --accent: #b31b1b; --blue: #1a3a6b; --bg: #fff; --rule: #e0ddd8; --sidebar-bg: #f7f6f4;
-  --serif: 'Crimson Pro', serif;
-  --sans: 'Source Sans 3', sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-}
-body { font-family: var(--sans); background: var(--bg); color: var(--text); font-size: 15.5px; line-height: 1.75; }
-.wrapper { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 260px 1fr; gap: 0; min-height: 100vh; }
+<!doctype html>
+<html lang="en" data-language="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xinyi Huang | Academic Homepage</title>
+<meta name="description" content="Xinyi Huang (黄欣怡), Information Security at BJUT and prospective graduate student at Zhejiang University. Multimodal LLM safety, red-teaming, agents, and privacy.">
+<link rel="stylesheet" href="assets/site.css">
+<script>try{if(localStorage.getItem('xinyi-language')==='zh'){document.documentElement.dataset.language='zh';document.documentElement.lang='zh-CN'}}catch(e){}</script>
+<script src="assets/site.js" defer></script>
+</head><body id="top">
 
-/* SIDEBAR */
-.sidebar { background: var(--sidebar-bg); border-right: 1px solid var(--rule); padding: 40px 28px 48px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-.avatar-wrap { text-align: center; margin-bottom: 18px; }
-.avatar { width: 140px; height: 175px; border-radius: 6px; object-fit: cover; object-position: center 8%; border: 2px solid var(--rule); display: block; margin: 0 auto 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-.sidebar-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); text-align: center; line-height: 1.3; }
-.sidebar-name .zh { display: block; font-size: 0.88rem; font-weight: 300; font-style: italic; color: var(--muted); margin-top: 2px; }
-.sidebar-tagline { font-size: 0.77rem; color: var(--muted); text-align: center; margin: 7px 0 18px; font-style: italic; line-height: 1.5; }
-.sidebar-divider { border: none; border-top: 1px solid var(--rule); margin: 14px 0; }
-.sidebar-meta { font-size: 0.79rem; color: var(--muted); list-style: none; }
-.sidebar-meta li { padding: 3px 0; display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
-.sidebar-meta li .icon { width: 13px; flex-shrink: 0; margin-top: 2px; opacity: 0.45; }
-.sidebar-meta a { overflow-wrap: anywhere; color: var(--blue); text-decoration: none; }
-.sidebar-meta a:hover { text-decoration: underline; }
-.sidebar-links { margin-top: 14px; list-style: none; }
-.sidebar-links li { padding: 3px 0; }
-.sidebar-links a { font-size: 0.79rem; color: var(--blue); text-decoration: none; display: flex; align-items: center; gap: 7px; }
-.sidebar-links a:hover { color: var(--accent); text-decoration: underline; }
-
-/* MAIN */
-.main { min-width: 0; padding: 52px 56px 80px; max-width: 780px; }
-h2 { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; color: var(--ink); border-bottom: 1.5px solid var(--ink); padding-bottom: 5px; margin: 44px 0 16px; }
-h2:first-of-type { margin-top: 0; }
-h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin: 0 0 2px; }
-p { margin-bottom: 10px; } p:last-child { margin-bottom: 0; }
-a { color: var(--blue); text-decoration: none; } a:hover { text-decoration: underline; }
-strong { font-weight: 600; color: var(--ink); }
-.intro p { font-size: 0.96rem; }
-
-/* EDU */
-.edu-entry { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px dotted var(--rule); }
-.edu-entry:last-child { border-bottom: none; margin-bottom: 0; }
-.edu-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-bottom: 2px; }
-.edu-school { font-weight: 600; color: var(--ink); font-family: var(--serif); font-size: 1.05rem; }
-.edu-dates { font-size: 0.79rem; color: var(--muted); font-style: italic; font-family: var(--mono); }
-.edu-degree { font-size: 0.87rem; color: var(--muted); margin-bottom: 4px; }
-.edu-details { list-style: none; font-size: 0.87rem; color: var(--text); }
-.edu-details li { padding: 1px 0 1px 12px; position: relative; }
-.edu-details li::before { content: "·"; position: absolute; left: 0; color: var(--faint); }
-
-/* PUBLICATIONS */
-.pub-note { font-size: 0.81rem; color: var(--muted); margin-bottom: 18px; font-style: italic; }
-.pub-entry { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin-bottom: 20px; align-items: start; padding-bottom: 18px; border-bottom: 1px dotted var(--rule); }
-.pub-entry:last-child { border-bottom: none; }
-.pub-num { font-family: var(--serif); font-size: 0.83rem; color: var(--faint); font-weight: 300; padding-top: 1px; }
-.pub-title { font-size: 0.95rem; font-weight: 600; color: var(--ink); line-height: 1.45; margin-bottom: 3px; }
-.pub-desc { font-size: 0.84rem; color: var(--muted); font-style: italic; margin-bottom: 3px; line-height: 1.5; }
-.pub-contrib { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; border-left: 2px solid var(--rule); padding-left: 8px; }
-.pub-contrib li { list-style: none; position: relative; padding-left: 10px; }
-.pub-contrib li::before { content: "·"; position: absolute; left: 0; color: var(--faint); }
-.pub-authors { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; }
-.pub-authors .me { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-.pub-venue { font-size: 0.79rem; font-style: italic; color: var(--blue); }
-.pub-venue .conf-note { font-size: 0.72rem; color: var(--muted); font-style: normal; }
-.badge { display: inline-block; padding: 1px 7px; font-size: 0.67rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; vertical-align: middle; margin-left: 6px; font-style: normal; }
-.badge-pub { background: #d4edda; color: #155724; border: 1px solid #b8dfc4; }
-.badge-sub { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
-.badge-1st { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-.badge-oral { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
-.badge-ccf-a { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
-.badge-ccf-b { background: #f3f4f6; color: #374151; border: 1px solid #d1d5db; }
-.badge-ccf-c { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
-
-/* PROJECTS - non-paper */
-.proj-entry { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px dotted var(--rule); }
-.proj-entry:last-child { border-bottom: none; }
-.proj-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
-.proj-name { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; color: var(--ink); }
-.proj-dates { font-size: 0.78rem; color: var(--muted); font-style: italic; font-family: var(--mono); }
-.proj-role { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 5px; }
-.proj-desc { font-size: 0.88rem; color: var(--text); line-height: 1.65; }
-
-/* AWARDS */
-.award-section { margin-bottom: 14px; }
-.award-section-title { font-size: 0.70rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); font-weight: 600; margin-bottom: 8px; font-family: var(--mono); }
-.award-entry { display: flex; gap: 11px; padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 0.87rem; align-items: baseline; }
-.award-entry:last-child { border-bottom: none; }
-.award-level { font-size: 0.63rem; font-weight: 700; padding: 2px 5px; border-radius: 2px; white-space: nowrap; flex-shrink: 0; font-family: var(--mono); }
-.lv-nat { background: var(--accent); color: #fff; }
-.lv-prov { background: var(--blue); color: #fff; }
-.award-name { flex: 1; color: var(--text); }
-.award-name .zh { display: block; font-size: 0.78rem; color: var(--muted); }
-.award-role { font-size: 0.73rem; color: var(--accent); font-weight: 600; white-space: nowrap; font-family: var(--mono); }
-
-/* HONORS */
-.honor-group + .honor-group { margin-top: 20px; }
-.honor-group h3 { margin-bottom: 8px; line-height: 1.5; }
-.honors-list { list-style: none; font-size: 0.87rem; }
-.honors-list li { padding: 3px 0 3px 14px; position: relative; border-bottom: 1px dotted var(--rule); }
-.honors-list li:last-child { border-bottom: none; }
-.honors-list li::before { content: "✦"; position: absolute; left: 0; font-size: 0.52rem; color: var(--faint); top: 8px; }
-
-/* INTERNSHIP */
-.intern-entry { display: flex; justify-content: space-between; align-items: baseline; padding: 5px 0; border-bottom: 1px dotted var(--rule); font-size: 0.87rem; }
-.intern-entry:last-child { border-bottom: none; }
-.intern-name { color: var(--ink); font-weight: 500; }
-.intern-dates { font-size: 0.78rem; color: var(--muted); font-family: var(--mono); }
-
-/* SERVICE */
-.service-entry { font-size: 0.87rem; padding: 4px 0 4px 14px; position: relative; border-bottom: 1px dotted var(--rule); }
-.service-entry:last-child { border-bottom: none; }
-.service-entry::before { content: "·"; position: absolute; left: 0; color: var(--faint); }
-
-/* SKILLS */
-.skills-grid { display: grid; grid-template-columns: 120px 1fr; gap: 5px 14px; font-size: 0.87rem; }
-.skill-label { color: var(--muted); font-weight: 500; }
-
-/* FOOTER */
-.footer { font-size: 0.74rem; color: var(--faint); border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 14px; }
-
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.sidebar { animation: fadeUp 0.5s ease both; }
-.main { animation: fadeUp 0.55s ease 0.08s both; }
-
-@media (max-width: 720px) {
-  .wrapper { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
-  .main { padding: 30px 20px 60px; max-width: 100%; }
-  .skills-grid { grid-template-columns: 1fr; }
-  .award-entry { flex-wrap: wrap; }
-  .award-name { min-width: 0; overflow-wrap: anywhere; }
-  .award-role { margin-left: auto; }
-  .intern-entry { flex-wrap: wrap; gap: 4px 12px; }
-  .pub-title { overflow-wrap: anywhere; }
-}
-
-/* RESEARCH INTERESTS */
-.interests-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin-top: 4px; }
-.interest-item { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; }
-.interest-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
-.interest-body { }
-.interest-title { font-weight: 600; color: var(--ink); display: block; margin-bottom: 1px; }
-.interest-desc { color: var(--muted); font-size: 0.81rem; line-height: 1.4; }
-@media (max-width: 720px) { .interests-grid { grid-template-columns: 1fr; } }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-<aside class="sidebar">
-  <div class="avatar-wrap">
-    <img class="avatar" src="data:image/jpeg;base64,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" alt="Xinyi Huang">
-    <div class="sidebar-name">Xinyi Huang<span class="zh">黄欣怡</span></div>
-    <p class="sidebar-tagline">Information Security · BJUT<br>Prospective Graduate Student · ZJU</p>
-  </div>
-  <hr class="sidebar-divider">
-  <ul class="sidebar-meta">
-    <li>
-      <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
-      <a href="mailto:huangxinyi@emails.bjut.edu.cn">huangxinyi@emails.bjut.edu.cn</a>
-    </li>
-    <li>
-      <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-      Beijing, China
-    </li>
-    <li>
-      <svg class="icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/><path d="M3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/></svg>
-      BJUT · CS College &amp; Fan-Gongxiu Honors College
-    </li>
-    <li>
-      <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2L1 6l9 4 9-4-9-4zM4 9v5c3 3 9 3 12 0V9l-6 3-6-3z"/></svg>
-      <span>Zhejiang University · 浙江大学<br>College of Computer Science and Technology</span>
-    </li>
-  </ul>
-  <hr class="sidebar-divider">
-  <ul class="sidebar-links">
-    <li><a href="https://scholar.google.com/citations?user=_bwskV4AAAAJ&hl=zh-CN" target="_blank" rel="noopener noreferrer">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 110-14 7 7 0 010 14zm0-24L0 9.5l4.838 3.94A8 8 0 0112 11a8 8 0 017.162 2.44L24 9.5z"/></svg>
-      Google Scholar
-    </a></li>
-    <li><a href="https://github.com/XinYi-my" target="_blank" rel="noopener noreferrer">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-      GitHub
-    </a></li>
-    <li><a href="mailto:huangxinyi@emails.bjut.edu.cn">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-      Email
-    </a></li>
-  </ul>
-</aside>
-
-<main class="main">
-
-  <!-- ABOUT -->
-  <section class="intro">
-    <h2>About Me · 关于我</h2>
-    <p>
-      <strong>Hi! I am Xinyi Huang (黄欣怡)</strong>, an undergraduate in <strong>Information Security</strong> (Experimental Class) at the Computer Science College &amp; Fan-Gongxiu Honors College, <a href="https://www.bjut.edu.cn" target="_blank" rel="noopener noreferrer">Beijing University of Technology (BJUT)</a>, under the supervision of <strong>Prof. Jinduo Liu (刘金铎)</strong>.
-    </p>
-    <p>I am a <strong>prospective graduate student (研 0)</strong> in <strong>Prof. Zhixuan Chu’s (褚志轩) group</strong> at the College of Computer Science and Technology, <strong>Zhejiang University (浙江大学)</strong> · 拟录取研究生。</p>
-    <p>
-      My research focuses on <strong>Multimodal LLM Safety &amp; Unlearning</strong>, <strong>LLM Red-Teaming</strong>, <strong>Multi-Agent Systems</strong>, and <strong>Vision-Language Model Privacy</strong>. I am interested in building safer and more reliable language and multimodal models through safety unlearning, budget-efficient evaluation, and refusal calibration.
-    </p>
-  </section>
-
-    <section>
-    <h2>🎓 Education · 教育背景</h2>
-    <div class="edu-entry">
-      <div class="edu-header">
-        <span class="edu-school">Zhejiang University · 浙江大学</span>
-        <span class="edu-dates">Prospective · 研 0</span>
-      </div>
-      <div class="edu-degree">Prospective graduate student · 拟录取研究生</div>
-      <ul class="edu-details">
-        <li>College of Computer Science and Technology · 计算机学院</li>
-        <li>Prof. Zhixuan Chu’s group · 褚志轩老师课题组</li>
-      </ul>
-    </div>
-    <div class="edu-entry">
-      <div class="edu-header">
-        <span class="edu-school">Beijing University of Technology (BJUT) · 北京工业大学</span>
-        <span class="edu-dates">Sep 2023 – Present</span>
-      </div>
-      <div class="edu-degree">B.Eng., Information Security (Experimental Class) · Computer Science College &amp; Fan-Gongxiu Honors College</div>
-      <ul class="edu-details">
-        <li>Information Security (Experimental Class) · 信息安全（实验班）</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PUBLICATIONS -->
-  <section>
-    <h2>📄 Publications · 学术论文</h2>
-    <p class="pub-note"><u>underline</u> = myself &nbsp;·&nbsp; Author positions and contributions follow my current résumé.</p>
-
-    <div class="pub-entry">
-      <div class="pub-num">[1]</div>
-      <div>
-        <div class="pub-title">
-          <a href="https://ijcai.org/proceedings/2026/615" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--blue);">BEACON: Budget-Efficient Discovery of Policy Violations in Large Language Models via Cognitive-Guided Monte Carlo Tree Search</a>
-          <span class="badge badge-1st">1st Author</span>
-          <span class="badge badge-pub">Published</span>
-          <span class="badge badge-oral">Oral</span>
-        </div>
-        <div class="pub-desc">Models LLM safety evaluation as budget-constrained failure discovery. Cognitive-guided Monte Carlo tree search discovers policy violations earlier and covers more violation categories within a fixed query budget.</div>
-        
-        <div class="pub-authors"><span class="me">Xinyi Huang</span> (1st Author), et al.</div>
-        <div class="pub-venue">IJCAI ECAI 2026 &nbsp;<span class="badge badge-ccf-a">CCF-A</span></div>
-      </div>
-    </div>
-
-    <div class="pub-entry">
-      <div class="pub-num">[2]</div>
-      <div>
-        <div class="pub-title">
-          <a href="https://dl.acm.org/doi/10.1145/3767308.3834945" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--blue);">EviGuard: Evidence-Guided Connector Intervention for Cross-Modal Safety Unlearning in Multimodal LLMs</a>
-          <span class="badge badge-1st">1st Author</span>
-          <span class="badge badge-pub">Published</span>
-        </div>
-        <div class="pub-desc">A connector-level safety unlearning framework that combines sample-level risk estimation with low-rank risk-subspace suppression to reduce over-refusal and improve generalization to unseen cross-modal threats.</div>
-        
-        <div class="pub-authors"><span class="me">Xinyi Huang</span> (1st Author), et al.</div>
-        <div class="pub-venue">ACM MM 2026 &nbsp;<span class="badge badge-ccf-a">CCF-A</span></div>
-      </div>
-    </div>
-
-    <div class="pub-entry">
-      <div class="pub-num">[3]</div>
-      <div>
-        <div class="pub-title">
-          <a href="https://dl.acm.org/doi/abs/10.1145/3746027.3755643" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--blue);">The Eye of Sherlock Holmes: Uncovering User Private Attribute Profiling via Vision-Language Model Agentic Framework</a>
-          <span class="badge badge-pub">Published</span>
-        </div>
-        <div class="pub-desc">Reveals a privacy threat in VLM agentic frameworks: collections of photo-album images can expose 12 categories of sensitive personal attributes, including age and health.</div>
-        <ul class="pub-contrib">
-          <li>Constructed and annotated the PAPI dataset.</li>
-          <li>Participated in developing the HolmesEye hybrid agentic framework.</li>
-          <li>Independently conducted selected ablation and baseline comparison experiments.</li>
-        </ul>
-        <div class="pub-authors">Feiran Liu, Yuzhe Zhang, <span class="me">Xinyi Huang</span> (3rd Author), et al.</div>
-        <div class="pub-venue">ACM MM 2025 &nbsp;<span class="badge badge-ccf-a">CCF-A</span></div>
-      </div>
-    </div>
-
-    <div class="pub-entry">
-      <div class="pub-num">[4]</div>
-      <div>
-        <div class="pub-title">
-          <a href="https://aclanthology.org/2026.acl-long.1354/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--blue);">SILO-BENCH: A Scalable Environment for Evaluating Distributed Coordination in Multi-Agent LLM Systems</a>
-          <span class="badge badge-pub">Accepted</span>
-          <span class="badge badge-oral">SPC Oral Recommendation</span>
-        </div>
-        <div class="pub-desc">Introduces a scalable evaluation environment for multi-agent coordination, organized by communication complexity. Reveals a communication–reasoning gap: agents can communicate but struggle to integrate distributed information.</div>
-        <ul class="pub-contrib">
-          <li>Created paper workflow diagrams and experimental analysis figures.</li>
-          <li>Participated in paper discussion and writing.</li>
-        </ul>
-        <div class="pub-authors">Yuzhe Zhang, Feiran Liu, Yi Shan, <span class="me">Xinyi Huang</span> (4th Author), et al.</div>
-        <div class="pub-venue">ACL ARR 2026 &nbsp;<span class="badge badge-ccf-a">CCF-A</span></div>
-      </div>
-    </div>
-
-    <div class="pub-entry">
-      <div class="pub-num">[5]</div>
-      <div>
-        <div class="pub-title">
-          <a href="https://link.springer.com/chapter/10.1007/978-981-92-3435-6_19" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;border-bottom:1px dotted var(--blue);">BRACE: A Benign-history Robust Anchored Calibration and Evaluation Framework for Large Language Model Refusal</a>
-          <span class="badge badge-pub">Published</span>
-          <span class="badge badge-oral">Oral</span>
-        </div>
-        <div class="pub-desc">Studies over-refusal in multi-turn conversations. Calibrates history-induced bias to reduce false refusals while preserving refusal of unsafe requests and consistency across benign conversational histories.</div>
-        
-        <div class="pub-authors">Pengrui Xiang, <span class="me">Xinyi Huang</span> (2nd Author), et al.</div>
-        <div class="pub-venue">ICIC 2026 &nbsp;<span class="badge badge-ccf-c">CCF-C</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- OTHER PROJECTS -->
-  <section>
-    <h2>🧠 Other Projects · 其他项目</h2>
-
-    <div class="proj-entry">
-      <div class="proj-header">
-        <span class="proj-name">Lower-Limb Exoskeleton Optimization Design · 下肢外骨骼优化设计</span>
-        <span class="proj-dates">Dec 2024 – Dec 2025</span>
-      </div>
-      <div class="proj-role">National Undergraduate Innovation &amp; Entrepreneurship Training Program (国家级大创)</div>
-      <div class="proj-desc">
-        National-level undergraduate research project exploring wearable comfort optimization in lower-limb exoskeleton configurations. Project successfully concluded.
-      </div>
-    </div>
-
-    <div class="proj-entry">
-      <div class="proj-header">
-        <span class="proj-name">AI Traffic Complaint Intelligent Reply System · AI 高效接诉即办系统</span>
-        <span class="proj-dates">Dec 2023 – Dec 2024</span>
-      </div>
-      <div class="proj-role">Principal Investigator · 星火基金项目（BJUT）&nbsp;·&nbsp; Software Copyright Application (1st Author)</div>
-      <div class="proj-desc">
-        Researched an AI-powered intelligent reply system for traffic-domain citizen complaints under the BJUT Spark Fund. Applied for one computer software copyright as the first author.
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPETITIONS -->
-  <section>
-    <h2>🏆 Competition Awards · 竞赛获奖</h2>
-    <div class="award-section">
-      <div class="award-section-title">National Level · 国家级</div>
-      <div class="award-entry">
-        <span class="award-level lv-nat">1st</span>
-        <span class="award-name">睿抗机器人开发者大赛 RAICOM Robot Developer Competition<span class="zh">Lead PI · 第一负责人</span></span>
-        <span class="award-role">Lead PI</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-nat">1st</span>
-        <span class="award-name">全国大学生数字媒体科技作品及创意竞赛<span class="zh">National College Digital Media Science &amp; Technology Competition</span></span>
-        <span class="award-role">Lead PI</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-nat" style="font-size:0.55rem;padding:2px 3px;">Excel.</span>
-        <span class="award-name">中国机器人及人工智能大赛 China Robot &amp; AI Competition<span class="zh">National Excellence Award · Provincial 3rd Prize · Lead PI</span></span>
-        <span class="award-role">Lead PI</span>
-      </div>
-    </div>
-    <div class="award-section">
-      <div class="award-section-title">Provincial / Ministerial Level · 省部级</div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">1st</span>
-        <span class="award-name">全国大学生数学建模竞赛 (Beijing) · National Mathematical Modeling Competition<span class="zh">Team leader &amp; programmer (Python); modeling, algorithm, visualization</span></span>
-        <span class="award-role">Lead PI</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">1st</span>
-        <span class="award-name">挑战杯"青聚AI" · Challenge Cup Youth AI Track</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov" style="font-size:0.6rem;padding:2px 4px;">Silver</span>
-        <span class="award-name">中国国际大学生创新大赛 (Beijing) · China International College Students' Innovation Competition</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">1st</span>
-        <span class="award-name">北京大学生创新创业大赛（京彩大创）· Beijing Innovation &amp; Entrepreneurship Competition</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">3rd</span>
-        <span class="award-name">北京大学生创新创业大赛（京彩大创）· Beijing Innovation &amp; Entrepreneurship Competition</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">2nd</span>
-        <span class="award-name">全国大学生学术英语词汇竞赛 · National Academic English Vocabulary Competition</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">3rd</span>
-        <span class="award-name">第九届"复旦社杯"大学生学术英语词汇赛 · Fudan Academic English Vocabulary Cup</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">3rd</span>
-        <span class="award-name">中国机器人大赛暨ROBOCUP专项赛 · China Robot Contest (ROBOCUP)</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">3rd</span>
-        <span class="award-name">第18届全国三维数字化创新设计大赛 (Beijing) · 3D Digital Innovation Design Competition</span>
-      </div>
-      <div class="award-entry">
-        <span class="award-level lv-prov">3rd</span>
-        <span class="award-name">全国大学生能源经济学术创意大赛 · National College Energy Economics Competition</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- HONORS -->
-  <section>
-    <h2>🌟 Honors · 荣誉奖励</h2>
-    <div class="honor-group">
-      <h3>北京工业大学 · Beijing University of Technology</h3>
-      <ul class="honors-list">
-        <li><strong>小米特等奖学金 · Xiaomi Special Scholarship</strong> — 全校本硕共 10 名 · 10 recipients across undergraduate and master’s students</li>
-        <li><strong>科技之星 · Science and Technology Star</strong> — 全校本硕博共 10 名，本科生仅 2 人 · 10 recipients across all degree levels; only 2 undergraduates</li>
-        <li>三好学生 · Outstanding Student</li>
-        <li>优秀学生干部 · Outstanding Student Cadre</li>
-        <li>学习优秀奖 · Academic Excellence Award</li>
-        <li>创新创业奖 · Innovation &amp; Entrepreneurship Award</li>
-        <li>优秀志愿者 · Outstanding Volunteer</li>
-        <li>马克思主义者培养工程班优秀学员 · Outstanding Fellow, Marxist Training Program</li>
-      </ul>
-    </div>
-    <div class="honor-group">
-      <h3>北京工业大学樊恭烋荣誉学院<br>Fan-Gongxiu Honors College, Beijing University of Technology</h3>
-      <ul class="honors-list">
-        <li><strong>樊恭烋奖学金 · Fan-Gongxiu Scholarship</strong> — 仅 2 人 · only 2 recipients</li>
-        <li>科技竞赛奖 · Science and Technology Competition Award</li>
-        <li>学术卓越奖 · Academic Excellence Award</li>
-        <li>万集领导力奖 · Wanji Leadership Award</li>
-        <li>五育突出表现奖 · Five-Education Outstanding Performance Award</li>
-        <li>学院服务突出贡献奖 · Outstanding Service Contribution Award</li>
-        <li>荣誉课程奖 · Honors Course Award</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- INTERNSHIP -->
-  <section>
-    <h2>💼 Internship · 实习经历</h2>
-    <div class="intern-entry">
-      <span class="intern-name">中国船舶第713部队研究所 · CSSC 713 Institute</span>
-      <span class="intern-dates">Aug – Sep 2025</span>
-    </div>
-  </section>
-
-  <!-- SERVICE -->
-  <section>
-    <h2>📌 Service &amp; Activities · 学生工作</h2>
-    <div class="service-entry"><strong>Class President</strong>, Class 232501, BJUT (2023–2024) · 232501班班长</div>
-    <div class="service-entry"><strong>Study Committee Member</strong>, Fan-Gongxiu Honors College, Class of 2023 · 学习委员</div>
-    <div class="service-entry"><strong>Secretary</strong>, MoreFun Rubik's Cube Club, BJUT · 魔方社团支书</div>
-    <div class="service-entry"><strong>Student Assistant</strong>, One-Stop Student Community · 一站式学生社区助理</div>
-    <div class="service-entry"><strong>Core Member</strong>, Academic Extension Department, BJUT Science Association · 校级科协学术拓展部核心成员</div>
-    <div class="service-entry"><strong>Student Delegate</strong>, 4th National Symposium on Top-Tier Basic Discipline Talent Cultivation, Qingdao · 第四届基础学科拔尖学生培养研讨会</div>
-    <div class="service-entry"><strong>Student Representative</strong>, Undergraduate Education Assessment Expert Panel · 本科教育教学审核评估专家组调研</div>
-    <div class="service-entry"><strong>International Volunteer</strong>, Anan City, Tokushima, Japan · 赴日本德岛阿南市国际志愿者</div>
-  </section>
-
-  <!-- SKILLS -->
-  <section>
-    <h2>🛠 Skills · 技能</h2>
-    <div class="skills-grid">
-      <span class="skill-label">Programming</span>
-      <span>Python, C/C++, Java</span>
-      <span class="skill-label">English</span>
-      <span>CET-4: 595 &nbsp;·&nbsp; CET-6: 544</span>
-    </div>
-  </section>
-
-  <div class="footer">Last updated: December 2026 &nbsp;·&nbsp; Beijing, China &nbsp;·&nbsp; <a href="https://xinyi-my.github.io/">xinyi-my.github.io</a></div>
-
-</main>
-</div>
-</body>
-</html>
-
+<a class="skip-link" href="#main-content"><span class="lang-en">Skip to content</span><span class="lang-zh">跳转到正文</span></a>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="#top"><span class="lang-en">Xinyi Huang</span><span class="lang-zh">黄欣怡</span></a><button id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">☰</button><nav id="primary-nav" class="nav" aria-label="Main navigation"><a href="#about"><span class="lang-en">About</span><span class="lang-zh">关于</span></a><a href="#news"><span class="lang-en">News</span><span class="lang-zh">动态</span></a><a href="#publications"><span class="lang-en">Publications</span><span class="lang-zh">论文</span></a><a href="#education"><span class="lang-en">Education</span><span class="lang-zh">教育</span></a><a href="#internships"><span class="lang-en">Experience</span><span class="lang-zh">实习</span></a><a href="#projects"><span class="lang-en">Projects</span><span class="lang-zh">项目</span></a><a href="#awards"><span class="lang-en">Awards</span><span class="lang-zh">奖励</span></a></nav><button id="language-toggle" class="language-toggle" aria-label="切换至简体中文">简体中文</button></div></header>
+<div class="layout"><aside class="sidebar" aria-label="Profile"><img class="portrait" src="assets/avatar.jpg" alt="Xinyi Huang / 黄欣怡" width="136" height="170"><p class="profile-name">Xinyi Huang</p><p class="profile-zh">黄欣怡</p><p class="profile-bio"><span class="lang-en">Information Security · BJUT<br>Prospective Graduate Student · ZJU</span><span class="lang-zh">信息安全 · 北京工业大学<br>拟录取研究生 · 浙江大学</span></p><ul class="sidebar-meta"><li><span class="symbol" aria-hidden="true">✉</span><a href="mailto:huangxinyi@emails.bjut.edu.cn">huangxinyi@emails.bjut.edu.cn</a></li><li><span class="symbol" aria-hidden="true">⌖</span><span class="lang-en">Beijing, China</span><span class="lang-zh">中国 · 北京</span></li><li><img src="assets/bjut.png" alt="BJUT" class="mini-logo" loading="lazy" width="64" height="64"><span><span class="lang-en">Beijing University of Technology<br>Computer Science College &amp;<br>Fan-Gongxiu Honors College</span><span class="lang-zh">北京工业大学<br>计算机学院、樊恭烋荣誉学院</span></span></li><li><img src="assets/zju.png" alt="Zhejiang University" class="mini-logo" loading="lazy" width="64" height="64"><span><span class="lang-en">Zhejiang University<br>College of Computer Science<br>and Technology</span><span class="lang-zh">浙江大学<br>计算机学院</span></span></li></ul><div class="sidebar-links"><a href="https://scholar.google.com/citations?user=_bwskV4AAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer" class="">Google Scholar</a><a href="https://github.com/XinYi-my" target="_blank" rel="noopener noreferrer" class="">GitHub</a><a href="mailto:huangxinyi@emails.bjut.edu.cn"><span class="lang-en">Email</span><span class="lang-zh">邮箱</span></a></div></aside><main id="main-content" class="main">
+<section id="about" class="intro"><div class="eyebrow"><span class="lang-en">Research · Safety · Trust</span><span class="lang-zh">科研 · 安全 · 可信</span></div><h1><span class="lang-en">Hi, I’m Xinyi Huang.</span><span class="lang-zh">你好，我是黄欣怡。</span></h1><p class="welcome"><span class="lang-en">I am an undergraduate in <strong>Information Security (Experimental Class)</strong> at <strong>Beijing University of Technology</strong>, Computer Science College and Fan-Gongxiu Honors College, advised by <strong>Prof. Jinduo Liu</strong>.</span><span class="lang-zh">我是<strong>北京工业大学计算机学院信息安全（实验班）</strong>本科生，同时就读于樊恭烋荣誉学院，科研导师为<strong>刘金铎老师</strong>。</span></p><p><span class="lang-en">I am a <strong>prospective graduate student</strong> in <strong>Prof. Zhixuan Chu’s group</strong> at the College of Computer Science and Technology, <strong>Zhejiang University</strong>.</span><span class="lang-zh">我已获<strong>浙江大学计算机学院褚志轩老师课题组</strong>拟录取研究生资格，目前为<strong>研 0</strong>。</span></p><p><span class="lang-en">My research focuses on multimodal LLM safety and unlearning, budget-efficient red-teaming, multi-agent systems, and vision-language model privacy. I am interested in making language and multimodal models safer and more reliable.</span><span class="lang-zh">我的研究关注多模态大模型安全与遗忘、预算高效的红队测试、多智能体系统以及视觉语言模型隐私，希望推动语言与多模态模型变得更安全、可靠。</span></p><div class="research-tags"><span><span class="lang-en">Multimodal Safety</span><span class="lang-zh">多模态安全</span></span><span><span class="lang-en">Safety Unlearning</span><span class="lang-zh">安全遗忘</span></span><span><span class="lang-en">LLM Red-Teaming</span><span class="lang-zh">大模型红队测试</span></span><span><span class="lang-en">Multi-Agent Systems</span><span class="lang-zh">多智能体系统</span></span></div></section>
+<section id="news"><h2><span class="lang-en">News</span><span class="lang-zh">最新动态</span></h2><div class="news-box" tabindex="0" role="region" aria-label="News"><ul class="news-list">
+<li><time class="news-date" datetime="2026-11">2026.11</time><div><span class="lang-en"><strong>EviGuard</strong> is published at <strong>ACM Multimedia 2026</strong> — first-author work on cross-modal safety unlearning.</span><span class="lang-zh"><strong>EviGuard</strong> 已发表于 <strong>ACM Multimedia 2026</strong>，为我的第一作者论文，研究跨模态安全遗忘。</span></div></li>
+<li><time class="news-date" datetime="2026-09">2026.09</time><div><span class="lang-en">Completed my internship at <strong>Baidu</strong>, working on AI digital-human teaching content generation and interaction.</span><span class="lang-zh">完成<strong>百度 AI 数字人教学内容生成与交互</strong>实习。</span></div></li>
+<li><time class="news-date" datetime="2026">2026</time><div><span class="lang-en"><strong>BEACON</strong> is accepted to <strong>IJCAI ECAI 2026</strong> as an <strong>Oral</strong> presentation — first-author work on budget-efficient LLM safety evaluation.</span><span class="lang-zh">第一作者论文 <strong>BEACON</strong> 被 <strong>IJCAI ECAI 2026</strong> 录用，并获 <strong>Oral</strong> 展示。</span></div></li>
+<li><time class="news-date" datetime="2026">2026</time><div><span class="lang-en"><strong>BRACE</strong> is accepted to <strong>ICIC 2026</strong> as an <strong>Oral</strong> presentation.</span><span class="lang-zh">第二作者论文 <strong>BRACE</strong> 被 <strong>ICIC 2026</strong> 录用，并获 <strong>Oral</strong> 展示。</span></div></li>
+</ul></div></section>
+<section id="publications"><h2><span class="lang-en">Publications</span><span class="lang-zh">学术论文</span></h2><p class="section-note"><span class="lang-en">Underlined name: myself · Click a framework figure to view it at full size.</span><span class="lang-zh">下划线为本人姓名 · 点击框架图可查看大图。</span></p>
+<article class="pub-entry first-author" id="paper-beacon"><figure class="framework"><a href="assets/beacon.png" target="_blank" rel="noopener noreferrer" class="framework-link"><img src="assets/beacon.png" alt="BEACON framework" data-alt-en="BEACON framework" data-alt-zh="BEACON 论文框架图" loading="lazy"></a><figcaption><span class="lang-en">Framework · View full size ↗</span><span class="lang-zh">框架图 · 查看大图 ↗</span></figcaption></figure><div><h3 class="pub-title"><a href="https://ijcai.org/proceedings/2026/615" target="_blank" rel="noopener noreferrer" class="">BEACON: Budget-Efficient Discovery of Policy Violations in Large Language Models via Cognitive-Guided Monte Carlo Tree Search</a></h3><div class="pub-meta"><span class="venue">IJCAI ECAI 2026</span><span class="badge badge-first"><span class="lang-en">1st Author</span><span class="lang-zh">第一作者</span></span><span class="badge badge-status"><span class="lang-en">Published</span><span class="lang-zh">已发表</span></span>
+<span class="badge badge-oral"><span class="lang-en">Oral</span><span class="lang-zh">Oral</span></span>
+<span class="badge">CCF-A</span></div><p class="pub-authors"><span class="me">Xinyi Huang</span>, et al.</p><p class="pub-desc"><span class="lang-en">Models LLM safety evaluation as budget-constrained failure discovery. Cognitive-guided Monte Carlo tree search discovers policy violations earlier and covers more violation categories within a fixed query budget.</span><span class="lang-zh">将大模型安全评测建模为预算约束下的失效发现问题，通过认知引导蒙特卡洛树搜索，更早发现并覆盖更多策略违规类别。</span></p>
+<div class="pub-actions"><a href="https://ijcai.org/proceedings/2026/615" target="_blank" rel="noopener noreferrer" class="text-button"><span class="lang-en">Paper ↗</span><span class="lang-zh">论文 ↗</span></a></div></div></article>
+<article class="pub-entry first-author" id="paper-eviguard"><figure class="framework"><a href="assets/eviguard.png" target="_blank" rel="noopener noreferrer" class="framework-link"><img src="assets/eviguard.png" alt="EVIGUARD framework" data-alt-en="EVIGUARD framework" data-alt-zh="EVIGUARD 论文框架图" loading="lazy"></a><figcaption><span class="lang-en">Framework · View full size ↗</span><span class="lang-zh">框架图 · 查看大图 ↗</span></figcaption></figure><div><h3 class="pub-title"><a href="https://dl.acm.org/doi/10.1145/3767308.3834945" target="_blank" rel="noopener noreferrer" class="">EviGuard: Evidence-Guided Connector Intervention for Cross-Modal Safety Unlearning in Multimodal LLMs</a></h3><div class="pub-meta"><span class="venue">ACM MM 2026</span><span class="badge badge-first"><span class="lang-en">1st Author</span><span class="lang-zh">第一作者</span></span><span class="badge badge-status"><span class="lang-en">Published</span><span class="lang-zh">已发表</span></span>
+<span class="badge">CCF-A</span></div><p class="pub-authors"><span class="me">Xinyi Huang</span>, et al.</p><p class="pub-desc"><span class="lang-en">A connector-level safety unlearning framework that combines sample-level risk estimation with low-rank risk-subspace suppression to reduce over-refusal and improve generalization to unseen cross-modal threats.</span><span class="lang-zh">提出连接器级安全遗忘框架，结合样本级风险评估与低秩风险子空间抑制，减少过度拒答，并提升对未见跨模态威胁的泛化能力。</span></p>
+<div class="pub-actions"><a href="https://dl.acm.org/doi/10.1145/3767308.3834945" target="_blank" rel="noopener noreferrer" class="text-button"><span class="lang-en">Paper ↗</span><span class="lang-zh">论文 ↗</span></a></div></div></article>
+<article class="pub-entry " id="paper-holmes"><figure class="framework"><a href="assets/holmes.png" target="_blank" rel="noopener noreferrer" class="framework-link"><img src="assets/holmes.png" alt="HOLMES framework" data-alt-en="HOLMES framework" data-alt-zh="HOLMES 论文框架图" loading="lazy"></a><figcaption><span class="lang-en">Framework · View full size ↗</span><span class="lang-zh">框架图 · 查看大图 ↗</span></figcaption></figure><div><h3 class="pub-title"><a href="https://dl.acm.org/doi/abs/10.1145/3746027.3755643" target="_blank" rel="noopener noreferrer" class="">The Eye of Sherlock Holmes: Uncovering User Private Attribute Profiling via Vision-Language Model Agentic Framework</a></h3><div class="pub-meta"><span class="venue">ACM MM 2025</span><span class="badge "><span class="lang-en">3rd Author</span><span class="lang-zh">第三作者</span></span><span class="badge badge-status"><span class="lang-en">Published</span><span class="lang-zh">已发表</span></span>
+<span class="badge">CCF-A</span></div><p class="pub-authors">Feiran Liu, Yuzhe Zhang, <span class="me">Xinyi Huang</span>, et al.</p><p class="pub-desc"><span class="lang-en">Reveals a privacy threat in VLM agentic frameworks: photo-album image collections can expose 12 categories of sensitive personal attributes, including age and health.</span><span class="lang-zh">揭示视觉语言模型智能体框架中的隐私威胁：通过用户相册图片集合，可推断年龄、健康状况等 12 类敏感属性。</span></p>
+<ul class="pub-contrib"><li><span class="lang-en">Constructed and annotated the PAPI dataset; participated in HolmesEye framework development; independently conducted selected ablation and baseline experiments.</span><span class="lang-zh">负责 PAPI 数据集构建与标注，参与 HolmesEye 框架开发，独立完成部分消融与基线对比实验。</span></li></ul>
+<div class="pub-actions"><a href="https://dl.acm.org/doi/abs/10.1145/3746027.3755643" target="_blank" rel="noopener noreferrer" class="text-button"><span class="lang-en">Paper ↗</span><span class="lang-zh">论文 ↗</span></a></div></div></article>
+<article class="pub-entry " id="paper-silo"><figure class="framework"><a href="assets/silo.png" target="_blank" rel="noopener noreferrer" class="framework-link"><img src="assets/silo.png" alt="SILO framework" data-alt-en="SILO framework" data-alt-zh="SILO 论文框架图" loading="lazy"></a><figcaption><span class="lang-en">Framework · View full size ↗</span><span class="lang-zh">框架图 · 查看大图 ↗</span></figcaption></figure><div><h3 class="pub-title"><a href="https://aclanthology.org/2026.acl-long.1354/" target="_blank" rel="noopener noreferrer" class="">SILO-BENCH: A Scalable Environment for Evaluating Distributed Coordination in Multi-Agent LLM Systems</a></h3><div class="pub-meta"><span class="venue">ACL ARR 2026</span><span class="badge "><span class="lang-en">4th Author</span><span class="lang-zh">第四作者</span></span><span class="badge badge-status"><span class="lang-en">Accepted</span><span class="lang-zh">已录用</span></span>
+<span class="badge badge-oral"><span class="lang-en">SPC Oral Recommendation</span><span class="lang-zh">SPC 推荐 Oral</span></span>
+<span class="badge">CCF-A</span></div><p class="pub-authors">Yuzhe Zhang, Feiran Liu, Yi Shan, <span class="me">Xinyi Huang</span>, et al.</p><p class="pub-desc"><span class="lang-en">Introduces a scalable multi-agent coordination evaluation environment organized by communication complexity. Reveals a communication–reasoning gap: agents can communicate but struggle to integrate distributed information.</span><span class="lang-zh">提出基于通信复杂度分层的多智能体协调评测环境，揭示智能体“能够通信但难以综合信息”的通信—推理鸿沟。</span></p>
+<ul class="pub-contrib"><li><span class="lang-en">Created workflow diagrams and experimental analysis figures; participated in paper discussion and writing.</span><span class="lang-zh">负责论文流程图与实验分析图表，参与论文讨论与写作。</span></li></ul>
+<div class="pub-actions"><a href="https://aclanthology.org/2026.acl-long.1354/" target="_blank" rel="noopener noreferrer" class="text-button"><span class="lang-en">Paper ↗</span><span class="lang-zh">论文 ↗</span></a></div></div></article>
+<article class="pub-entry " id="paper-brace"><figure class="framework"><a href="assets/brace.png" target="_blank" rel="noopener noreferrer" class="framework-link"><img src="assets/brace.png" alt="BRACE framework" data-alt-en="BRACE framework" data-alt-zh="BRACE 论文框架图" loading="lazy"></a><figcaption><span class="lang-en">Framework · View full size ↗</span><span class="lang-zh">框架图 · 查看大图 ↗</span></figcaption></figure><div><h3 class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-981-92-3435-6_19" target="_blank" rel="noopener noreferrer" class="">BRACE: A Benign-History Robust Anchored Calibration and Evaluation Framework for Large Language Model Refusal</a></h3><div class="pub-meta"><span class="venue">ICIC 2026</span><span class="badge "><span class="lang-en">2nd Author</span><span class="lang-zh">第二作者</span></span><span class="badge badge-status"><span class="lang-en">Published</span><span class="lang-zh">已发表</span></span>
+<span class="badge badge-oral"><span class="lang-en">Oral</span><span class="lang-zh">Oral</span></span>
+<span class="badge">CCF-C</span></div><p class="pub-authors">Pengrui Xiang, <span class="me">Xinyi Huang</span>, et al.</p><p class="pub-desc"><span class="lang-en">Studies over-refusal in multi-turn conversations. Calibrates history-induced bias to reduce false refusals while preserving refusal of unsafe requests and consistency across benign conversational histories.</span><span class="lang-zh">研究安全对齐模型在多轮对话中的过度拒答，校准对话历史引入的偏差，在减少误拒的同时保持对危险请求的拒答能力与跨历史一致性。</span></p>
+<div class="pub-actions"><a href="https://link.springer.com/chapter/10.1007/978-981-92-3435-6_19" target="_blank" rel="noopener noreferrer" class="text-button"><span class="lang-en">Paper ↗</span><span class="lang-zh">论文 ↗</span></a></div></div></article>
+</section>
+<section id="education"><h2><span class="lang-en">Education</span><span class="lang-zh">教育背景</span></h2>
+<div class="institution-card"><img src="assets/zju.png" alt="Zhejiang University" class="institution-logo" loading="lazy" width="64" height="64"><div><div class="card-header"><h3><span class="lang-en">Zhejiang University</span><span class="lang-zh">浙江大学</span></h3><span class="dates"><span class="lang-en">Prospective · Year 0</span><span class="lang-zh">拟录取 · 研 0</span></span></div><p class="card-subtitle"><span class="lang-en">College of Computer Science and Technology</span><span class="lang-zh">计算机学院</span></p><p class="card-text"><span class="lang-en">Prospective graduate student in Prof. Zhixuan Chu’s group.</span><span class="lang-zh">褚志轩老师课题组，拟录取研究生。</span></p></div></div>
+<div class="institution-card"><img src="assets/bjut.png" alt="Beijing University of Technology" class="institution-logo" loading="lazy" width="64" height="64"><div><div class="card-header"><h3><span class="lang-en">Beijing University of Technology</span><span class="lang-zh">北京工业大学</span></h3><span class="dates"><span class="lang-en">Sep 2023 – Present</span><span class="lang-zh">2023.09 – 至今</span></span></div><p class="card-subtitle"><span class="lang-en">Computer Science College &amp; Fan-Gongxiu Honors College</span><span class="lang-zh">计算机学院、樊恭烋荣誉学院</span></p><p class="card-text"><span class="lang-en">B.Eng., Information Security (Experimental Class).</span><span class="lang-zh">信息安全（实验班）本科在读。</span></p></div></div>
+</section><section id="internships"><h2><span class="lang-en">Internships</span><span class="lang-zh">实习经历</span></h2>
+<div class="institution-card"><img src="assets/baidu.png" alt="Baidu / 百度" class="institution-logo wide" loading="lazy" width="64" height="64"><div><div class="card-header"><h3><span class="lang-en">Baidu</span><span class="lang-zh">百度</span></h3><span class="dates"><time datetime="2026-08-01">2026.08.01</time> – <time datetime="2026-09-30">2026.09.30</time></span></div><p class="card-subtitle"><span class="lang-en">AI Digital-Human Teaching Content Generation &amp; Interaction Intern</span><span class="lang-zh">AI数字人教学内容生成与交互实习生</span></p><p class="card-text"><span class="lang-en">Worked on AI digital-human teaching content generation and interaction, covering character and lesson-script design, speech synthesis and presenter videos, and interactive Q&amp;A pages.</span><span class="lang-zh">围绕 AI 数字人教学内容生成与交互开展实习，涉及角色设定与讲解脚本、语音合成与口播视频，以及交互问答页面。</span></p></div></div>
+<div class="institution-card"><div class="institution-logo" aria-hidden="true">CSSC</div><div><div class="card-header"><h3><span class="lang-en">CSSC 713 Institute</span><span class="lang-zh">中国船舶第713部队研究所</span></h3><span class="dates"><span class="lang-en">Aug – Sep 2025</span><span class="lang-zh">2025.08 – 2025.09</span></span></div><p class="card-subtitle"><span class="lang-en">Internship</span><span class="lang-zh">实习</span></p></div></div></section>
+<section id="projects"><h2><span class="lang-en">Research Projects</span><span class="lang-zh">科研项目</span></h2>
+<div class="project-entry"><div class="project-head"><img src="assets/bjut.png" alt="BJUT" class="mini-logo" loading="lazy" width="64" height="64"><div><div class="card-header"><h3><span class="lang-en">Lower-Limb Exoskeleton Optimization Design</span><span class="lang-zh">聚焦穿戴舒适度的下肢外骨骼优化设计构型研究</span></h3><span class="dates">2024.12 – 2025.12</span></div><p class="card-subtitle"><span class="lang-en">National Undergraduate Innovation &amp; Entrepreneurship Training Program</span><span class="lang-zh">国家级大学生创新创业训练项目</span></p><p class="card-text"><span class="lang-en">Explored wearable comfort optimization in lower-limb exoskeleton configurations. Successfully concluded.</span><span class="lang-zh">围绕下肢外骨骼构型开展穿戴舒适度优化研究，项目成功结题。</span></p></div></div></div>
+<div class="project-entry"><div class="project-head"><img src="assets/bjut.png" alt="BJUT" class="mini-logo" loading="lazy" width="64" height="64"><div><div class="card-header"><h3><span class="lang-en">AI Traffic Complaint Intelligent Reply System</span><span class="lang-zh">基于交通领域的 AI 高效接诉即办智能答复系统研究</span></h3><span class="dates">2023.12 – 2024.12</span></div><p class="card-subtitle"><span class="lang-en">BJUT Spark Fund Project</span><span class="lang-zh">北京工业大学星火基金项目</span></p><p class="card-text"><span class="lang-en">Researched an AI-powered reply system for traffic-domain citizen complaints. Applied for one computer software copyright as the first author.</span><span class="lang-zh">研究交通领域的 AI 智能答复系统，并以第一作者身份申请计算机软件著作权一项。</span></p></div></div></div>
+</section><section id="awards"><h2><span class="lang-en">Competition Awards</span><span class="lang-zh">竞赛获奖</span></h2>
+<div class="award-section-title"><span class="lang-en">National Level</span><span class="lang-zh">国家级</span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">1st Prize</span><span class="lang-zh">一等奖</span></span><span class="award-name"><span class="lang-en">RAICOM Robot Developer Competition</span><span class="lang-zh">睿抗机器人开发者大赛</span></span><span class="award-role"><span class="lang-en">Team Leader</span><span class="lang-zh">第一负责人</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">1st Prize</span><span class="lang-zh">一等奖</span></span><span class="award-name"><span class="lang-en">National College Digital Media Science &amp; Technology Competition</span><span class="lang-zh">全国大学生数字媒体科技作品及创意竞赛</span></span><span class="award-role"><span class="lang-en">Team Leader</span><span class="lang-zh">第一负责人</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">Excellence</span><span class="lang-zh">优秀奖</span></span><span class="award-name"><span class="lang-en">China Robot &amp; AI Competition (also Provincial Third Prize)</span><span class="lang-zh">中国机器人及人工智能大赛（另获省级三等奖）</span></span><span class="award-role"><span class="lang-en">Team Leader</span><span class="lang-zh">第一负责人</span></span></div>
+<div class="award-section-title"><span class="lang-en">Provincial / Ministerial Level</span><span class="lang-zh">省部级</span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">1st Prize</span><span class="lang-zh">一等奖</span></span><span class="award-name"><span class="lang-en">National Mathematical Modeling Competition, Beijing</span><span class="lang-zh">全国大学生数学建模竞赛北京市赛区</span></span><span class="award-role"><span class="lang-en">Team Leader</span><span class="lang-zh">第一负责人</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">1st Prize</span><span class="lang-zh">一等奖</span></span><span class="award-name"><span class="lang-en">Challenge Cup, Youth AI Track</span><span class="lang-zh">挑战杯“青聚 AI”</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">Silver</span><span class="lang-zh">银奖</span></span><span class="award-name"><span class="lang-en">China International College Students’ Innovation Competition</span><span class="lang-zh">中国国际大学生创新大赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">1st &amp; 3rd</span><span class="lang-zh">一等奖、三等奖</span></span><span class="award-name"><span class="lang-en">Beijing College Students’ Innovation &amp; Entrepreneurship Competition</span><span class="lang-zh">北京大学生创新创业大赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">2nd Prize</span><span class="lang-zh">二等奖</span></span><span class="award-name"><span class="lang-en">National Academic English Vocabulary Competition</span><span class="lang-zh">全国大学生学术英语词汇竞赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">3rd Prize</span><span class="lang-zh">三等奖</span></span><span class="award-name"><span class="lang-en">China Robot Contest, ROBOCUP Special Competition</span><span class="lang-zh">中国机器人大赛暨 ROBOCUP 专项赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">3rd Prize</span><span class="lang-zh">三等奖</span></span><span class="award-name"><span class="lang-en">National 3D Digital Innovation Design Competition</span><span class="lang-zh">全国三维数字化创新设计大赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">3rd Prize</span><span class="lang-zh">三等奖</span></span><span class="award-name"><span class="lang-en">National College Energy Economics Academic Creativity Competition</span><span class="lang-zh">全国大学生能源经济学术创意大赛</span></span></div>
+<div class="award-entry"><span class="award-level"><span class="lang-en">3rd Prize</span><span class="lang-zh">三等奖</span></span><span class="award-name"><span class="lang-en">9th Fudan Press Academic English Vocabulary Competition</span><span class="lang-zh">第九届“复旦社杯”学术英语词汇赛</span></span></div>
+</section><section id="honors"><h2><span class="lang-en">Honors &amp; Scholarships</span><span class="lang-zh">荣誉与奖学金</span></h2>
+<div class="honor-group"><div class="honor-heading"><img src="assets/bjut.png" alt="BJUT" class="institution-logo" loading="lazy" width="64" height="64"><h3><span class="lang-en">Beijing University of Technology</span><span class="lang-zh">北京工业大学</span></h3></div><ul class="honors-list"><li><span class="lang-en"><strong>Xiaomi Special Scholarship</strong> — 10 recipients across undergraduate and master’s students</span><span class="lang-zh"><strong>小米特等奖学金</strong>（全校本硕共 10 名）</span></li><li><span class="lang-en"><strong>Science and Technology Star</strong> — 10 recipients across all degree levels; only 2 undergraduates</span><span class="lang-zh"><strong>科技之星</strong>（全校本硕博共 10 名，本科生仅 2 人）</span></li><li><span class="lang-en">Outstanding Student</span><span class="lang-zh">三好学生</span></li><li><span class="lang-en">Outstanding Student Cadre</span><span class="lang-zh">优秀学生干部</span></li><li><span class="lang-en">Academic Excellence Award</span><span class="lang-zh">学习优秀奖</span></li><li><span class="lang-en">Innovation &amp; Entrepreneurship Award</span><span class="lang-zh">创新创业奖</span></li><li><span class="lang-en">Outstanding Volunteer</span><span class="lang-zh">优秀志愿者</span></li><li><span class="lang-en">Outstanding Fellow, Marxist Training Program</span><span class="lang-zh">马克思主义者培养工程班优秀学员</span></li></ul></div>
+<div class="honor-group"><div class="honor-heading"><img src="assets/bjut.png" alt="BJUT" class="institution-logo" loading="lazy" width="64" height="64"><h3><span class="lang-en">Fan-Gongxiu Honors College, Beijing University of Technology</span><span class="lang-zh">北京工业大学樊恭烋荣誉学院</span></h3></div><ul class="honors-list"><li><span class="lang-en"><strong>Fan-Gongxiu Scholarship</strong> — only 2 recipients</span><span class="lang-zh"><strong>樊恭烋奖学金</strong>（仅 2 人）</span></li><li><span class="lang-en">Science and Technology Competition Award</span><span class="lang-zh">科技竞赛奖</span></li><li><span class="lang-en">Academic Excellence Award</span><span class="lang-zh">学术卓越奖</span></li><li><span class="lang-en">Wanji Leadership Award</span><span class="lang-zh">万集领导力奖</span></li><li><span class="lang-en">Five-Education Outstanding Performance Award</span><span class="lang-zh">五育突出表现奖</span></li><li><span class="lang-en">Outstanding Service Contribution Award</span><span class="lang-zh">学院服务突出贡献奖</span></li><li><span class="lang-en">Honors Course Award</span><span class="lang-zh">荣誉课程奖</span></li></ul></div>
+</section><section id="service"><h2><span class="lang-en">Service &amp; Activities</span><span class="lang-zh">学生工作与活动</span></h2>
+<ul class="service-list"><li><span class="lang-en"><strong>Class President</strong>, Class 232501, BJUT (2023–2024)</span><span class="lang-zh"><strong>232501 班班长</strong>（2023–2024）</span></li><li><span class="lang-en"><strong>Study Committee Member</strong>, Fan-Gongxiu Honors College, Class of 2023</span><span class="lang-zh"><strong>樊恭烋荣誉学院 23 级学习委员</strong></span></li><li><span class="lang-en"><strong>Secretary</strong>, MoreFun Rubik’s Cube Club</span><span class="lang-zh"><strong>魔方社团支书</strong></span></li><li><span class="lang-en"><strong>Student Assistant</strong>, One-Stop Student Community</span><span class="lang-zh"><strong>一站式学生社区助理</strong></span></li><li><span class="lang-en"><strong>Core Member</strong>, Academic Extension Department, BJUT Science Association</span><span class="lang-zh"><strong>校级科协学术拓展部核心成员</strong></span></li><li><span class="lang-en"><strong>Student Delegate</strong>, 4th National Symposium on Top-Tier Basic Discipline Talent Cultivation</span><span class="lang-zh">作为学生代表参加<strong>第四届基础学科拔尖学生培养研讨会</strong></span></li><li><span class="lang-en"><strong>Student Representative</strong>, Undergraduate Education Assessment Expert Panel</span><span class="lang-zh">参加<strong>本科教育教学审核评估专家组调研</strong></span></li><li><span class="lang-en"><strong>International Volunteer</strong>, Anan City, Tokushima, Japan</span><span class="lang-zh">赴日本德岛阿南市担任<strong>国际志愿者</strong></span></li></ul></section><section id="skills"><h2><span class="lang-en">Skills</span><span class="lang-zh">技能</span></h2><div class="skills-grid"><div class="skill-card"><h3><span class="lang-en">Programming</span><span class="lang-zh">编程语言</span></h3><p>Python · C/C++ · Java</p></div><div class="skill-card"><h3><span class="lang-en">English</span><span class="lang-zh">英语能力</span></h3><p>CET-4: 595 · CET-6: 544</p></div></div></section>
+<footer class="footer"><span><span class="lang-en">Last updated: December 2026</span><span class="lang-zh">最后更新：2026 年 12 月</span> · <a href="https://xinyi-my.github.io/">xinyi-my.github.io</a></span><a class="back-top" href="#top"><span class="lang-en">Back to top ↑</span><span class="lang-zh">回到顶部 ↑</span></a></footer></main></div></body></html>
