@@ -81,3 +81,33 @@ h2{border-bottom:1.5px solid #111;padding-bottom:8px;font-weight:700;gap:10px}
 .project-entry{border-bottom-style:dotted}.logo-frame{border-color:var(--line);box-shadow:none}
 @media(max-width:820px){.sidebar{padding:22px 18px;border:1px solid var(--line);border-radius:0}.sidebar-links{flex-direction:row;gap:8px 17px}.profile-name,.profile-zh,.profile-bio{text-align:left}}
 @media(max-width:600px){.section-emoji{font-size:1.25rem}.institution-card{padding:14px 0 20px}.institution-card h3,.project-head h3{font-size:1rem}.honor-group{padding:0 0 18px}.sidebar{padding:18px 14px}}
+
+
+/* Compact original sidebar; consistent left-hand publication figures. */
+.news-celebration{display:inline-block;margin-right:7px;font-size:1rem;vertical-align:baseline}
+.news-list li{grid-template-columns:91px 1fr}.news-box{max-height:310px}
+.internship-symbol{font-size:2rem;background:#f7f6f4}
+.internship-details{margin:7px 0 0;padding-left:18px;font-size:.84rem;line-height:1.7}.internship-details li{margin:7px 0}
+.service-subheading{font-family:var(--serif);font-size:1.02rem;margin:20px 0 10px}.academic-service{margin-bottom:24px}
+@media(min-width:821px){
+ .sidebar{position:sticky;top:90px;max-height:none;overflow:visible;border:0;border-right:1px solid var(--line);padding:20px 18px;background:#f7f6f4}
+ .portrait{width:125px;height:156px;margin-bottom:12px}.profile-name{font-size:1.3rem}.profile-zh{margin:2px 0 7px;font-size:.82rem}.profile-bio{font-size:.75rem;line-height:1.5;margin-bottom:0}
+ .sidebar-meta{padding:10px 0;margin:13px 0;font-size:.75rem}.sidebar-meta li{margin:8px 0;gap:8px;line-height:1.4}.sidebar-meta .sidebar-icon{width:15px;height:15px;flex-basis:15px}
+ .sidebar-links{gap:7px;font-size:.77rem}.sidebar-meta a{white-space:nowrap}
+ .pub-entry,.pub-entry:not(.wide-framework){grid-template-columns:minmax(210px,34%) minmax(0,1fr);gap:22px;align-items:start}
+ .pub-entry .framework{width:100%;max-width:none;justify-self:stretch}.framework-link{padding:8px}.framework figcaption{font-size:.66rem}
+ .pub-entry .media-viewport{width:100%;aspect-ratio:8 / 5;background:#fff}
+ .pub-entry .media-viewport img{position:static;width:100%;height:100%;object-fit:contain;max-width:100%}
+}
+@media(min-width:1051px){.layout{grid-template-columns:260px minmax(0,1fr);gap:40px}}
+@media(min-width:821px) and (max-width:1050px){.layout{grid-template-columns:240px minmax(0,1fr);gap:25px}.pub-entry,.pub-entry:not(.wide-framework){grid-template-columns:180px minmax(0,1fr);gap:16px}}
+@media(min-width:821px) and (max-height:800px){.sidebar{top:80px;padding:12px 15px}.portrait{width:103px;height:129px;margin-bottom:8px}.profile-name{font-size:1.17rem}.profile-zh{font-size:.76rem;margin:1px 0 5px}.profile-bio{font-size:.7rem}.sidebar-meta{font-size:.71rem;margin:9px 0;padding:7px 0}.sidebar-meta li{margin:6px 0}.sidebar-links{font-size:.72rem;gap:5px}}
+@media(min-width:821px) and (max-height:650px){.portrait{width:78px;height:98px}.sidebar{top:76px;padding:8px 14px}.sidebar-meta{margin:7px 0;padding:5px 0}.sidebar-meta li{margin:4px 0}.profile-zh{margin-bottom:3px}.sidebar-links{gap:4px}}
+@media(max-width:820px){.sidebar{border:0;border-bottom:1px solid var(--line)}.pub-entry,.pub-entry:not(.wide-framework){grid-template-columns:210px minmax(0,1fr);gap:18px}.pub-entry .framework{width:100%;max-width:none;justify-self:stretch}}
+@media(max-width:600px){.news-list li{grid-template-columns:76px minmax(0,1fr)}.news-date{font-size:.69rem}.pub-entry,.pub-entry:not(.wide-framework){grid-template-columns:1fr}.pub-entry .framework{max-width:100%;justify-self:center}.news-celebration{margin-right:5px}}
+
+@media(min-width:821px){
+ .pub-entry .framework-link{height:180px;display:flex;align-items:center;justify-content:center;padding:8px}
+ .pub-entry .media-viewport{width:min(100%,calc(160px * var(--media-aspect)));height:auto;aspect-ratio:var(--media-ratio);flex:0 0 auto}
+ .pub-entry .media-viewport img{position:absolute;max-width:none;width:var(--media-w);height:var(--media-h);left:var(--media-x);top:var(--media-y);object-fit:fill}
+}
